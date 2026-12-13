@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Shooting Under Ring</title>
+<meta name="claude:search" content="Website pembelajaran PJOK basket untuk siswa SMP kelas VII: shooting jarak dekat. Berisi landing page, materi bertahap dengan gambar contoh interaktif, video demonstrasi, kuis dengan kode dari guru, dan refleksi. Ada panel administrator untuk mengubah materi, mengunggah video, membuat kode kuis, melihat hasil, dan menilai praktik. Beranda bergaya Dribbble dengan bola basket realistis dan galeri gerakan yang bisa difilter, dicari, dan disimpan sebagai favorit. Tema gelap dan oranye bola basket.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120B07;--card:#1D1510;--ink:#FDF3EA;--mut:#C7AE9B;--hd:#FFFFFF;--navy:#0A0603;--or:#F97316;--lb:#2A1C13;--line:#3A2A1E;--ok:#4ADE80;--bad:#DC2626;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg) radial-gradient(70% 380px at 75% 0,#F9731633,transparent);color:var(--ink);font:16px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;color:var(--hd);line-height:1;margin:0 0 .5em;text-transform:uppercase;letter-spacing:.01em}
+h1{font-size:clamp(2.6rem,9vw,4.6rem)}h2{font-size:clamp(2.2rem,6vw,3.4rem)}h3{font-size:1.6rem}
+p{margin:.4em 0 1em}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;padding:10px 12px 14px;background:linear-gradient(var(--bg) 65%,transparent)}
+.bar{max-width:1100px;margin:auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px 10px 8px 14px;background:#2A1C13d9;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid #ffffff2a;border-radius:16px}
+.logo{font:700 1.4rem "Barlow Condensed",sans-serif;color:#fff;text-decoration:none;display:flex;align-items:center;gap:8px;white-space:nowrap;text-transform:uppercase}
+.ball{width:24px;height:24px;border-radius:50%;background:var(--or);display:inline-block;box-shadow:inset 0 0 0 2px #0006}
+nav{display:flex;gap:6px;overflow-x:auto;margin-left:auto;max-width:100%;scrollbar-width:none}
+nav a{background:#ffffff1a;color:#fff;text-decoration:none;padding:7px 12px;border-radius:8px;font-weight:600;white-space:nowrap;font-size:.85rem}
+nav a.on{background:#ffffff45}nav a.adm{background:#fff;color:#111}
+@media(max-width:640px){nav{flex:1 1 100%;margin-left:0}}
+main{max-width:1100px;margin:auto;padding:6px 14px 60px}
+.btn{background:var(--or);color:#fff;border:0;border-radius:8px;padding:10px 18px;font:600 .95rem "Nunito Sans",sans-serif;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.s{background:#ffffff14;color:#fff;border:1px solid #ffffff33}.btn.d{background:var(--bad)}.btn.sm{padding:6px 12px;font-size:.85rem}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #FFD60A;outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-bottom:16px}
+.grid .card{margin:0}
+ol.tp{padding-left:1.2em}ol.tp li{margin-bottom:.4em}
+details.card summary{cursor:pointer;font:700 1.5rem "Barlow Condensed",sans-serif;color:#fff;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+details.card[open] summary{margin-bottom:10px}
+.step{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--or);color:#fff;font-weight:700;font-size:1rem;flex:none}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input,textarea,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#120B07;color:var(--ink);font:inherit}
+textarea{min-height:110px;resize:vertical}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:#fff}
+.stats{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--or);border-radius:12px;padding:12px 14px}
+.stat b{display:block;font:700 2.3rem "Barlow Condensed",sans-serif;color:#fff;line-height:1}
+.stat span{color:var(--mut);font-size:.9rem}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:16px;padding-bottom:4px}
+.tabs button{background:#ffffff14;color:#fff;border:0;border-radius:8px;padding:8px 14px;font:600 .9rem "Nunito Sans",sans-serif;cursor:pointer;white-space:nowrap}
+.tabs button.on{background:var(--or)}
+.chart{display:flex;align-items:flex-end;gap:6px;height:170px;padding-top:24px}
+.chart div{flex:1;background:var(--or);border-radius:6px 6px 0 0;position:relative;min-height:4px}
+.chart div i{position:absolute;top:-20px;left:0;right:0;text-align:center;font:600 .78rem sans-serif;color:var(--mut)}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-weight:700;font-size:.8rem;background:#ffffff1a;color:#fff}
+.tag.ok{background:#4ADE8026;color:var(--ok)}.tag.no{background:#DC262633;color:#FCA5A5}
+.q{border-top:1px solid var(--line);padding:12px 0}.q label{font-weight:400;display:flex;gap:8px;margin:4px 0;align-items:flex-start}.q input{width:auto;margin-top:6px}
+.fb{font-weight:700;margin-top:6px}.fb.ok{color:var(--ok)}.fb.no{color:#FCA5A5}
+video{width:100%;border-radius:10px;background:#000;max-height:60vh}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:0 0 auto}
+.mut{color:var(--mut);font-size:.92rem}
+.code{font:700 2.8rem "Barlow Condensed",sans-serif;letter-spacing:.12em;color:var(--or);line-height:1.1;overflow-wrap:anywhere}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#fff;color:#111;padding:10px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;max-width:90vw;font-weight:600}
+#toast.on{opacity:1}
+/* hero: orange court panel */
+.hero3{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:48px;min-height:min(78vh,640px);padding:clamp(20px,4vw,40px);margin:0 0 28px;border-radius:24px;overflow:hidden;color:#fff;background:radial-gradient(70% 60% at 62% 38%,#FFB84D 0,#F97316 45%,#C2410C 80%,#7C2D12 100%)}
+.hero3::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 100% at 60% 40%,transparent 45%,#3b0f0099 100%)}
+.hero3 svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.hero3 .in{position:relative;z-index:1}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;font-size:.75rem;text-transform:uppercase;letter-spacing:.03em}
+.nums b{display:block;font-weight:600;margin-top:2px}
+.hero3 h1{margin:0;color:#fff;font-size:inherit}
+.h3a{display:block;font:700 clamp(2.2rem,8vw,4.8rem)/.95 "Barlow Condensed","Arial Narrow",sans-serif;text-transform:uppercase;color:#fff}
+.h3b{display:block;font:700 clamp(3.4rem,15vw,9.5rem)/.92 "Barlow Condensed","Arial Narrow",sans-serif;text-transform:uppercase;margin:0 0 20px;background:linear-gradient(#FFF59A,#FFD60A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hbar{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.hbar p{max-width:42ch;margin:0;color:#FFE9D2}
+.bw,.bg2{border-radius:8px;padding:10px 18px;font-weight:600;text-decoration:none;font-size:.9rem;display:inline-block}
+.bw{background:#fff;color:#111}.bg2{background:#ffffff22;color:#FFE9D2;border:1px solid #ffffff44}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.mprog{display:flex;align-items:center;gap:12px;margin:0 0 14px;color:var(--mut);font-size:.9rem}.mbar{flex:1;height:10px;border-radius:9px;background:#ffffff1a;overflow:hidden}.mbar i{display:block;height:100%;background:linear-gradient(90deg,#F97316,#FFD60A);border-radius:9px;transition:width .4s}
+.steps{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;scroll-margin-top:90px;scrollbar-width:none}
+.sp{flex:none;display:flex;align-items:center;gap:8px;background:var(--card);color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:6px 14px 6px 6px;font:600 .85rem "Nunito Sans",sans-serif;cursor:pointer;transition:transform .2s,background .2s}
+.sp b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#ffffff1a;color:#fff}
+.sp.on{background:var(--or);color:#fff;border-color:var(--or)}.sp.on b{background:#0004}.sp.dn:not(.on) b{background:var(--ok);color:#052}.sp:hover{transform:translateY(-2px)}
+.shot{display:grid;background:var(--card);border:1px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:0 24px 60px #0008;margin-bottom:16px}
+@media(min-width:820px){.shot{grid-template-columns:1.15fr 1fr}}
+.pic,.gp{position:relative;aspect-ratio:4/3;background:#120B07;overflow:hidden}.pic svg,.pic img,.gp svg,.gp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.hs{position:absolute;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%;border:2px solid #fff;background:#F97316;color:#fff;font:700 .9rem sans-serif;cursor:pointer;animation:pl 2s infinite}
+.hs.on{background:#FFD60A;color:#111;animation:none;transform:scale(1.2)}
+@keyframes pl{0%{box-shadow:0 0 0 0 #FFD60Aaa}100%{box-shadow:0 0 0 14px #FFD60A00}}
+.txt{padding:clamp(18px,3vw,32px);display:flex;flex-direction:column;gap:8px}
+.big{font:700 4.5rem/.8 "Barlow Condensed",sans-serif;color:#F9731666}
+.ck{list-style:none;padding:0;margin:0 0 6px}.ck li{padding:6px 0 6px 30px;position:relative}.ck li::before{content:"✓";position:absolute;left:0;top:6px;width:20px;height:20px;border-radius:50%;background:#F9731633;color:var(--or);display:grid;place-items:center;font-size:.75rem;font-weight:700}
+.tipb{background:#ffffff0d;border-left:4px solid #FFD60A;border-radius:10px;padding:10px 14px;font-size:.92rem;color:#FFE9D2}.tipb:empty{display:none}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.sec2{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;margin:8px 0 10px}.sec2 h2{margin:0}
+.gal{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));margin-bottom:28px}
+.gc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:10px;text-decoration:none;color:#fff;display:flex;flex-direction:column;gap:10px;transition:transform .25s,box-shadow .25s}
+.gc:hover,.gc:focus-visible{transform:translateY(-6px);box-shadow:0 18px 36px #F9731633}.gc b{padding:0 6px 6px;font-size:.95rem}.gp{border-radius:12px}
+@media(prefers-reduced-motion:reduce){.hs{animation:none}}
+
+.bb{position:absolute;right:clamp(2%,9%,12%);top:20%;width:clamp(140px,25vw,290px);pointer-events:none;z-index:1}
+.bb svg{display:block;width:100%;animation:bn 1.5s cubic-bezier(.5,0,1,.5) infinite alternate;filter:drop-shadow(0 18px 24px #3b0f0066)}
+.bsm{transform-box:fill-box;transform-origin:center;animation:sp2 4s linear infinite}
+.bb i{display:block;height:16px;margin:14px 14% 0;border-radius:50%;background:#3b0f00;animation:sh2 1.5s cubic-bezier(.5,0,1,.5) infinite alternate}
+@keyframes bn{from{transform:translateY(-14%)}to{transform:translateY(46%)}}
+@keyframes sh2{from{transform:scaleX(.45);opacity:.12}to{transform:scaleX(1);opacity:.5}}
+@keyframes sp2{to{transform:rotate(360deg)}}
+.mq{overflow:hidden;background:#FFD60A;color:#111;transform:rotate(-1.4deg);margin:0 -14px 40px;padding:10px 0;font:700 1.4rem "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.06em}
+.mq div{display:flex;width:max-content;animation:mq 26s linear infinite}.mq span{padding-right:30px;white-space:nowrap}
+@keyframes mq{to{transform:translateX(-50%)}}
+.bento{display:grid;gap:14px;grid-template-columns:repeat(2,1fr);margin-bottom:34px}
+@media(min-width:860px){.bento{grid-template-columns:repeat(4,1fr)}.bt.h2{grid-row:span 2}}
+.bt{background:linear-gradient(160deg,#2A1C13,#1D1510);border:1px solid var(--line);border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:10px;justify-content:space-between}
+.bt.w2{grid-column:span 2}.bt h3{margin:0}.bt p{margin:0}
+.gm{background:radial-gradient(90% 80% at 85% 0,#F9731655,#1D1510 70%);transition:box-shadow .3s}.gm.ok{box-shadow:0 0 0 3px var(--ok)}.gm.no{box-shadow:0 0 0 3px #DC262688}
+.kk{font:700 .75rem "Nunito Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--or)}
+.nb{font:700 clamp(3.4rem,8vw,5rem)/.9 "Barlow Condensed",sans-serif;color:#FFD60A}
+.mtr{position:relative;height:36px;border-radius:99px;background:#ffffff14;border:1px solid #ffffff2a;overflow:hidden}
+.zn{position:absolute;top:0;bottom:0;background:#4ADE8066;border-left:2px solid var(--ok);border-right:2px solid var(--ok)}
+.mkr{position:absolute;top:4px;bottom:4px;width:3%;min-width:8px;border-radius:9px;background:#fff}
+.cta{text-align:center;padding:clamp(30px,6vw,64px) 20px;border-radius:28px;margin:10px 0 20px;background:radial-gradient(80% 120% at 50% 0,#FFB84D,#F97316 50%,#9A3412);color:#fff}
+.cta h2{color:#fff}.cta p{color:#FFE9D2;max-width:46ch;margin:0 auto 18px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .6s,transform .6s}.rv.in2{opacity:1;transform:none}
+.gc.rv{transition:opacity .6s,transform .25s,box-shadow .25s}.gc.rv.in2:hover,.gc.rv.in2:focus-visible{transform:translateY(-6px)}
+.gp svg,.gp img{transition:transform .5s}.gc:hover .gp svg,.gc:hover .gp img{transform:scale(1.07)}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.bb svg,.bb i,.bsm,.mq div{animation:none}}
+
+nav a{background:none;color:#E9D9CC}nav a:hover{background:#ffffff14;color:#fff}nav a.on{background:#fff;color:#111}nav a.adm{background:var(--or);color:#fff}
+.fl{position:absolute;left:-15%;right:-15%;bottom:-6%;height:46%;background:repeating-linear-gradient(90deg,#E08A3C 0 54px,#C9742D 54px 56px);transform:perspective(420px) rotateX(58deg);transform-origin:50% 100%;opacity:.5;-webkit-mask:linear-gradient(transparent,#000 55%);mask:linear-gradient(transparent,#000 55%)}
+.bb{top:15%;right:clamp(2%,8%,11%);width:clamp(150px,27vw,310px)}
+.bb svg{animation:bob 3.8s ease-in-out infinite alternate;filter:drop-shadow(0 30px 28px #3b0f0055)}
+.bb i{height:20px;margin:26px 16% 0;background:radial-gradient(#2a0c02aa,#2a0c0200 70%);animation:bsh 3.8s ease-in-out infinite alternate}
+.bsm{animation-duration:22s}
+@keyframes bob{from{transform:translateY(-3%)}to{transform:translateY(5%)}}
+@keyframes bsh{from{transform:scaleX(.8);opacity:.9}to{transform:scaleX(1);opacity:.6}}
+.stt{display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 34px;background:var(--card);border:1px solid var(--line);border-radius:22px}
+.stt div{padding:18px 20px;border-right:1px solid var(--line);display:flex;flex-direction:column}.stt div:last-child{border:0}
+.stt b{font:700 clamp(2.4rem,7vw,3.6rem)/1 "Barlow Condensed",sans-serif;color:#fff}.stt span{color:var(--mut);font-size:.9rem}
+.tbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.chips{display:flex;gap:6px;overflow-x:auto;max-width:100%;scrollbar-width:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:99px;padding:8px 16px;font:600 .88rem "Nunito Sans",sans-serif;cursor:pointer;transition:.2s}.chip:hover{color:#fff}.chip.on{background:#fff;color:#111;border-color:#fff}
+.tbar input{width:min(240px,100%);border-radius:99px;padding:9px 16px}
+.gal{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px 18px}
+.gc{padding:0;background:none;border:0;border-radius:0;gap:10px}.gc.rv{transition:opacity .6s,transform .6s}.gc.rv.in2:hover,.gc.rv.in2:focus-visible{transform:none;box-shadow:none}
+.gp{display:block;border-radius:18px;transition:box-shadow .3s}.gc:hover .gp{box-shadow:0 18px 40px #000a}
+.ov{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 12px;background:linear-gradient(transparent,#000c);color:#fff;font-weight:700;opacity:0;transition:opacity .25s}.gp:hover .ov,.gp:focus-visible .ov{opacity:1}
+@media(hover:none){.ov{opacity:1}}
+.gm2{display:flex;align-items:center;gap:10px}.gm2 a{flex:1;color:#fff;text-decoration:none;font-size:.95rem;line-height:1.25}
+.av{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--or);color:#fff;font:700 .85rem sans-serif;flex:none}
+.fv{flex:none;border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:99px;width:38px;height:32px;cursor:pointer;font-size:1rem;transition:.2s}.fv:hover{color:#fff}.fv.on{background:#EA4C89;border-color:#EA4C89;color:#fff}
+.mt2{color:var(--mut);font-size:.8rem;margin:-4px 0 0 40px}
+</style>
+</head>
+<body>
+<header><div class="bar"><a class="logo" href="#beranda"><span class="ball"></span>Shooting Under Ring</a><nav id="nav"></nav></div></header>
+<main id="app"></main>
+<div id="toast" role="status"></div>
+<script>
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const K='sur-v1';
+const seed=()=>({adm:'ADMIN123',
+materi:[
+{id:'m1',t:'Sikap awal dan keseimbangan',b:'Berdiri dengan kaki selebar bahu, lutut sedikit ditekuk, berat badan di telapak kaki bagian depan.\nTubuh tegak, rileks, dan siap bergerak.\nKeseimbangan awal menentukan stabilitas seluruh gerakan.'},
+{id:'m2',t:'Kaki dan tubuh',b:'Kaki dominan sedikit di depan, ujung kaki mengarah ke ring.\nLutut dan pinggul menjadi sumber tenaga dorongan.\nJaga tubuh tetap stabil, jangan condong ke samping.'},
+{id:'m3',t:'Pandangan ke ring atau titik sasaran',b:'Pilih satu titik sasaran, misalnya bagian depan atau belakang ring.\nPertahankan pandangan ke titik itu sampai bola sampai.\nJangan menatap bola saat dilepas.'},
+{id:'m4',t:'Kontrol bola dan koordinasi tangan',b:'Tangan penembak berada di bawah dan belakang bola; tangan pendukung menjaga bola di sisi.\nJari terbuka, bola bertumpu pada ruas jari, bukan telapak.\nSiku sejajar menghadap ring.'},
+{id:'m5',t:'Pelepasan bola',b:'Luruskan kaki, pinggul, bahu, lalu lengan dalam satu aliran gerakan.\nLepaskan bola dengan dorongan halus dan putaran balik (backspin).\nSesuaikan tenaga dengan jarak ke ring.'},
+{id:'m6',t:'Follow-through dan keseimbangan akhir',b:'Biarkan lengan tetap terulur dan pergelangan menekuk ke bawah setelah bola lepas.\nPertahankan posisi sampai bola mencapai ring.\nTubuh tetap seimbang di akhir gerakan.'}],
+quiz:[
+{id:'q1',k:'pg',q:'Sikap awal yang benar sebelum shooting adalah…',o:['Kaki rapat, tubuh condong ke belakang','Kaki selebar bahu, lutut sedikit ditekuk, tubuh seimbang','Berdiri di satu kaki','Kaki menyilang'],a:1},
+{id:'q2',k:'pg',q:'Pandangan saat shooting diarahkan ke…',o:['Bola','Lantai','Ring atau titik sasaran','Teman'],a:2},
+{id:'q3',k:'pg',q:'Tangan pendukung berfungsi untuk…',o:['Mendorong bola sekuat tenaga','Menjaga bola tetap stabil di sisi bola','Memegang bola dari atas','Tidak dipakai'],a:1},
+{id:'q4',k:'pg',q:'Pelepasan bola yang baik berasal dari…',o:['Satu jari saja','Dorongan terkoordinasi dari kaki, tubuh, sampai lengan','Hentakan bahu','Menjatuhkan bola'],a:1},
+{id:'q5',k:'pg',q:'Follow-through adalah…',o:['Berlari setelah menembak','Lengan tetap terulur ke ring setelah bola lepas','Menurunkan tangan seketika','Memejamkan mata'],a:1},
+{id:'q6',k:'pg',q:'Jika bola sering jatuh terlalu pendek, yang disesuaikan adalah…',o:['Warna sepatu','Tenaga dorongan sesuai jarak','Jenis bola','Arah pandang ke lantai'],a:1},
+{id:'q7',k:'pg',q:'Teknik inti pada modul ini adalah…',o:['Lay-up','Jump shot','Shooting jarak dekat dari posisi relatif diam','Dribble silang'],a:2},
+{id:'q8',k:'bs',q:'Keseimbangan tubuh memengaruhi ketepatan tembakan.',a:0},
+{id:'q9',k:'bs',q:'Tubuh harus kaku agar bola mudah dikontrol.',a:1},
+{id:'q10',k:'bs',q:'Tangan sebaiknya segera diturunkan setelah bola lepas.',a:1},
+{id:'q11',k:'bs',q:'Pandangan boleh dialihkan dari ring saat bola dilepas.',a:1},
+{id:'q12',k:'bs',q:'Tenaga dorongan perlu disesuaikan dengan jarak ke ring.',a:0},
+{id:'q13',k:'bs',q:'Bola masuk adalah satu-satunya dasar penilaian praktik.',a:1}],
+codes:[],results:[],refl:[],praktik:[],videos:[]});
+let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!S||!S.materi)S=seed();
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){toast('Penyimpanan penuh atau tidak tersedia')}};
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)};
+/* video storage (IndexedDB) */
+const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open('sur',1);r.onupgradeneeded=()=>r.result.createObjectStore('v');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const vput=async(k,b)=>{const d=await idb();return new Promise((ok,no)=>{const t=d.transaction('v','readwrite');t.objectStore('v').put(b,k);t.oncomplete=ok;t.onerror=()=>no(t.error)})};
+const vget=async k=>{const d=await idb();return new Promise((ok,no)=>{const q=d.transaction('v').objectStore('v').get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})};
+const vdel=async k=>{const d=await idb();return new Promise(ok=>{const t=d.transaction('v','readwrite');t.objectStore('v').delete(k);t.oncomplete=ok;t.onerror=ok})};
+/* csv */
+const csv=async(name,rows)=>{const t='\ufeff'+rows.map(r=>r.map(x=>'"'+String(x==null?'':x).replace(/"/g,'""')+'"').join(',')).join('\n');
+try{const d=window.claude&&await claude.use('downloads');if(d){await d.save({filename:name,data:t});return}}catch(e){if(e&&e.code==='declined')return}
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download=name;a.click()};
+const fmt=t=>new Date(t).toLocaleString('id-ID',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+const lines=t=>esc(t).split('\n').map(l=>'<li>'+l+'</li>').join('');
+let isAdm=false;try{isAdm=sessionStorage.getItem('sur-adm')==='1'}catch(e){}
+let tab='dash',qSession=null;
+
+/* ---------- pages ---------- */
+const P={};
+P.beranda=()=>`<section class="hero"><h1>Shooting Under Ring</h1><p>Belajar shooting jarak dekat bola basket secara bertahap: dari sikap awal sampai follow-through. Untuk siswa PJOK kelas VII SMP.</p><a class="btn" href="#materi">Mulai belajar</a></section>
+<div class="card"><h2>Tentang website ini</h2><p>Website ini memandu kamu belajar satu teknik: shooting jarak dekat dari posisi relatif diam. Kamu membaca materi, menonton contoh gerakan, mengerjakan kuis dengan kode dari guru, lalu menulis refleksi.</p></div>
+<div class="grid"><div class="card"><h3>Capaian pembelajaran</h3><p>Pada akhir fase D, peserta didik mampu mempraktikkan keterampilan gerak dasar permainan bola besar (bola basket) dengan koordinasi dan keseimbangan yang baik, serta mengevaluasi gerakannya sendiri untuk perbaikan.</p></div>
+<div class="card"><h3>Tujuan pembelajaran</h3><ol class="tp"><li>Menjelaskan sikap awal dan keseimbangan shooting.</li><li>Mempraktikkan posisi kaki, tubuh, dan pandangan ke sasaran.</li><li>Mengontrol bola dengan koordinasi dua tangan.</li><li>Melepaskan bola dan melakukan follow-through.</li><li>Mengenali kesalahan umum dan cara memperbaikinya.</li></ol></div></div>
+<div class="card"><h2>Sejarah singkat bola basket</h2><p>Bola basket diciptakan pada Desember 1891 oleh James Naismith, seorang guru pendidikan jasmani di YMCA Springfield, Massachusetts, Amerika Serikat. Ia mencari permainan dalam ruangan yang aman untuk musim dingin. Awalnya, bola dimasukkan ke keranjang buah persik yang dipaku di dinding, dan permainan dimulai dengan 13 aturan dasar.</p><p>Federasi bola basket internasional (FIBA) berdiri pada 1932, dan bola basket putra masuk Olimpiade di Berlin pada 1936. Di Indonesia, Persatuan Bola Basket Seluruh Indonesia (PERBASI) berdiri pada 1951. Sejak itu basket berkembang menjadi olahraga yang populer di sekolah.</p></div>`;
+/* ---------- materi bergambar (ilustrasi SVG) ---------- */
+let curM=0;
+const dn=()=>{try{return JSON.parse(localStorage.getItem('sur-done'))||{}}catch(e){return{}}};
+const POSE={
+m1:[[150,84],[150,108],[148,172],[164,218],[180,262],[134,218],[118,262],[172,144],[192,130],[166,148],[190,136],[204,128]],
+m2:[[146,94],[146,118],[138,180],[172,214],[196,262],[112,222],[92,262],[168,152],[190,140],[160,156],[186,146],[200,138]],
+m3:[[150,84],[150,108],[148,172],[164,218],[180,262],[134,218],[118,262],[172,128],[192,106],[164,132],[186,112],[200,96]],
+m5:[[158,62],[158,86],[150,152],[160,208],[170,258],[142,208],[132,258],[184,66],[206,38],[176,72],[200,44],[216,26]],
+m6:[[162,64],[162,88],[154,154],[164,208],[174,258],[146,208],[136,258],[192,66],[222,52],[178,114],[184,138],[282,58]]};
+POSE.m4=POSE.m3;
+const EX={
+m2:'<path d="M204 276h74m-10-7l10 7-10 7" stroke="#FFD60A" stroke-width="3" fill="none" stroke-linecap="round"/><text x="212" y="294" fill="#FFD60A" font-size="12" font-weight="700" font-family="sans-serif">arah ring</text>',
+m3:'<path d="M166 80L308 98" stroke="#FFD60A" stroke-width="3" stroke-dasharray="7 7"/><circle cx="318" cy="98" r="13" fill="none" stroke="#FFD60A" stroke-width="3"/>',
+m4:'<g transform="translate(62,66)"><circle r="38" fill="#FB923C" stroke="#7C2D12" stroke-width="3"/><path d="M-38 0h76M0-38v76" stroke="#7C2D12" stroke-width="2"/><ellipse cx="0" cy="30" rx="26" ry="9" fill="#FFD9B8"/><ellipse cx="-38" cy="0" rx="8" ry="22" fill="#E8C3A0"/></g><text x="22" y="124" fill="#FFE9D2" font-size="11" font-family="sans-serif">tangan penembak + pendukung</text>',
+m5:'<path d="M222 28Q282 4 318 90" stroke="#FFD60A" stroke-width="3" stroke-dasharray="7 7" fill="none"/>',
+m6:'<path d="M232 40Q292 20 318 90" stroke="#FFD60A" stroke-width="3" stroke-dasharray="7 7" fill="none"/><path d="M322 112l-4 20M334 112l4 20" stroke="#FFD60A" stroke-width="3" stroke-linecap="round"/>'};
+const HS={
+m1:[[150,108,'Punggung tegak dan rileks. Tubuh tidak kaku, siap bergerak.'],[164,218,'Lutut sedikit ditekuk, berat badan di telapak kaki bagian depan.']],
+m2:[[172,214,'Kaki dominan sedikit di depan, ujung kaki mengarah ke ring.'],[142,150,'Tenaga dorongan datang dari lutut dan pinggul. Jangan condong ke samping.']],
+m3:[[160,80,'Pandangan tertuju ke satu titik sasaran, bukan ke bola.'],[318,98,'Titik sasaran: bagian depan atau belakang ring. Pertahankan sampai bola sampai.']],
+m4:[[200,96,'Tangan penembak di bawah dan belakang bola, jari terbuka. Bola bertumpu pada ruas jari, bukan telapak.'],[24,66,'Tangan pendukung hanya menjaga bola di sisi, tidak ikut mendorong.']],
+m5:[[150,150,'Luruskan kaki, pinggul, bahu, lalu lengan dalam satu aliran gerakan.'],[206,38,'Lepaskan bola dengan dorongan halus dan backspin. Sesuaikan tenaga dengan jarak.']],
+m6:[[222,52,'Lengan tetap terulur dan pergelangan menekuk ke bawah setelah bola lepas.'],[160,208,'Tubuh tetap seimbang sampai bola mencapai ring.']]};
+const fig=(m,id)=>{const [h,n,hp,k1,f1,k2,f2,e1,h1,e2,h2,b]=POSE[m.id]||POSE.m1,
+L=(a,c,d,w,col)=>`<path d="M${a}L${c}L${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+sh=f=>`<path d="M${f[0]-6} ${f[1]}h20" stroke="#fff" stroke-width="8" stroke-linecap="round"/>`;
+return `<svg viewBox="0 0 400 300" role="img" aria-label="Gambar contoh: ${esc(m.t)}"><defs><radialGradient id="${id}" cx="62%" cy="35%" r="80%"><stop offset="0" stop-color="#7C3A12"/><stop offset="1" stop-color="#120B07"/></radialGradient></defs><rect width="400" height="300" fill="url(#${id})"/><rect y="262" width="400" height="38" fill="#C2410C"/><path d="M0 262h400" stroke="#FDBA74" stroke-width="3"/><path d="M358 56v84" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M356 100h-48" stroke="#F97316" stroke-width="5" stroke-linecap="round"/><path d="M312 102l8 28M326 102l4 30M340 102l-2 30M352 102l-6 28M316 116h34" stroke="#ffffffaa" stroke-width="2" fill="none"/>${L(hp,k2,f2,13,'#E8C3A0')}${L(hp,k1,f1,13,'#FFD9B8')}${sh(f2)}${sh(f1)}<path d="M${n}L${hp}" stroke="#F97316" stroke-width="30" stroke-linecap="round"/><circle cx="${h[0]}" cy="${h[1]}" r="16" fill="#FFD9B8"/>${L(n,e2,h2,11,'#E8C3A0')}${L(n,e1,h1,11,'#FFD9B8')}${EX[m.id]||''}<g transform="translate(${b})"><circle r="14" fill="#FB923C" stroke="#7C2D12" stroke-width="2"/><path d="M-14 0h28M0-14v28M-10-10q10 10 0 20M10-10q-10 10 0 20" stroke="#7C2D12" stroke-width="1.5" fill="none"/></g></svg>`};
+const pic=(m,id)=>m.img?`<img src="${m.img}" alt="Gambar contoh: ${esc(m.t)}">`:fig(m,id);
+const rs=f=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{const r=Math.min(1,800/i.naturalWidth),c=document.createElement('canvas');c.width=i.naturalWidth*r;c.height=i.naturalHeight*r;c.getContext('2d').drawImage(i,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.8))};i.onerror=no;i.src=URL.createObjectURL(f)});
+P.materi=()=>{const M=S.materi;if(!M.length)return '<h2>Materi dan tahapan</h2><div class="card">Materi belum tersedia.</div>';
+if(curM>=M.length)curM=0;const m=M[curM],d=dn(),n=M.filter(x=>d[x.id]).length,H=m.img?[]:HS[m.id]||[];
+return `<h2>Materi dan tahapan</h2><p class="mut">Pelajari berurutan. Ketuk titik angka pada gambar untuk melihat bagian gerakan yang penting.</p><div class="mprog"><div class="mbar"><i style="width:${Math.round(n/M.length*100)}%"></i></div><span>${n}/${M.length} tahap dipahami</span></div>
+<div class="steps" role="tablist">${M.map((x,i)=>`<button role="tab" aria-selected="${i===curM}" class="sp${i===curM?' on':''}${d[x.id]?' dn':''}" data-i="${i}"><b>${i+1}</b>${esc(x.t)}</button>`).join('')}</div>
+<article class="shot"><div class="pic">${pic(m,'p'+curM)}${H.map((h,j)=>`<button class="hs" style="left:${h[0]/4}%;top:${h[1]/3}%" data-h="${j}" aria-label="Penjelasan titik ${j+1}">${j+1}</button>`).join('')}</div>
+<div class="txt"><div class="big">0${curM+1}</div><h3>${esc(m.t)}</h3><ul class="ck">${lines(m.b)}</ul><div class="tipb" id="tp" aria-live="polite"></div>
+<div class="row"><button class="btn s" id="pv"${curM?'':' disabled'}>← Sebelumnya</button><button class="btn${d[m.id]?' s':''}" id="ok">${d[m.id]?'✓ Sudah paham':'Tandai paham'}</button><button class="btn" id="nx">${curM<M.length-1?'Berikutnya →':'Lanjut ke video →'}</button></div></div></article>`};
+function bm(){const M=S.materi,m=M[curM];if(!m)return;const go=i=>{curM=i;route();$('.steps').scrollIntoView()};
+$$('.sp').forEach(b=>b.onclick=()=>go(+b.dataset.i));
+$$('.hs').forEach(b=>b.onclick=()=>{$$('.hs').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#tp').textContent=HS[m.id][+b.dataset.h][2]});
+$('#pv').onclick=()=>go(curM-1);$('#nx').onclick=()=>curM<M.length-1?go(curM+1):location.hash='video';
+$('#ok').onclick=()=>{const d=dn(),y=scrollY;d[m.id]=!d[m.id];try{localStorage.setItem('sur-done',JSON.stringify(d))}catch(e){}route();scrollTo(0,y)}}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-s]');if(a)curM=+a.dataset.s},true);
+document.addEventListener('keydown',e=>{if(location.hash==='#materi'&&/^Arrow(Left|Right)$/.test(e.key)&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){const b=$(e.key==='ArrowRight'?'#nx':'#pv');if(b&&!b.disabled)b.click()}});
+
+P.video=()=>{setTimeout(async()=>{for(const v of S.videos){const el=$('#v'+v.id);if(!el)continue;try{const b=await vget(v.id);if(b)el.src=URL.createObjectURL(b);else el.replaceWith(Object.assign(document.createElement('p'),{textContent:'File video tidak ditemukan di perangkat ini.',className:'mut'}))}catch(e){}}},0);
+return `<h2>Video contoh</h2><p class="mut">Video tidak diputar otomatis. Tonton sambil mengikuti gerakan.</p>`+(S.videos.length?S.videos.map(v=>`<div class="card"><h3>${esc(v.t)}</h3><video id="v${v.id}" controls preload="metadata"></video><p>${esc(v.d)}</p></div>`).join(''):'<div class="card">Belum ada video. Guru dapat mengunggahnya lewat menu Administrator.</div>')};
+P.kuis=()=>{if(qSession&&qSession.done)return qSession.html;
+if(!qSession)return `<h2>Kuis</h2><div class="card"><p>Kuis hanya bisa dibuka dengan kode dari guru. Setiap kode berlaku untuk satu kali pengerjaan.</p><label for="nm">Nama</label><input id="nm" autocomplete="off"><label for="kl">Kelas</label><input id="kl" placeholder="contoh: VII A"><label for="cd">Kode kuis</label><input id="cd" autocomplete="off" style="text-transform:uppercase"><p id="er" class="fb no"></p><button class="btn" id="go">Buka kuis</button></div>`;
+return `<h2>Kuis: ${esc(qSession.n)}</h2><p class="mut">${S.quiz.length} soal. Pilih satu jawaban untuk setiap soal.</p><div class="card" id="qs">`+S.quiz.map((q,i)=>`<div class="q"><b>${i+1}. ${esc(q.q)}</b>`+(q.k==='pg'?q.o:['Benar','Salah']).map((o,j)=>`<label><input type="radio" name="${q.id}" value="${j}">${esc(o)}</label>`).join('')+`<div class="fb" id="f${q.id}"></div></div>`).join('')+`<button class="btn" id="fin">Kirim jawaban</button></div>`};
+P.refleksi=()=>`<h2>Refleksi, kesan, dan pesan</h2><div class="card"><label for="rn">Nama</label><input id="rn"><label for="rk">Kelas</label><input id="rk"><label for="rke">Kesan belajar</label><textarea id="rke" placeholder="Apa yang kamu rasakan dan pelajari?"></textarea><label for="rp">Pesan untuk guru atau teman</label><textarea id="rp"></textarea><label for="rt">Target latihan berikutnya</label><input id="rt" placeholder="contoh: 5 dari 10 tembakan dengan follow-through tuntas"><p id="re" class="fb no"></p><button class="btn" id="rs">Kirim refleksi</button></div>`;
+
+/* ---------- admin ---------- */
+const AT={dash:'Dashboard',materi:'Materi',video:'Video',kode:'Kode kuis',soal:'Bank soal',hasil:'Hasil kuis',praktik:'Penilaian praktik',refl:'Refleksi',set:'Pengaturan'};
+const A={};
+A.dash=()=>{const r=S.results,avg=r.length?Math.round(r.reduce((a,x)=>a+x.s,0)/r.length):0,last=r.slice(-10);
+return `<div class="stats">${[['Peserta kuis',r.length],['Rata-rata skor',avg],['Kode aktif',S.codes.filter(c=>!c.u).length],['Refleksi masuk',S.refl.length],['Materi',S.materi.length],['Video',S.videos.length]].map(x=>`<div class="stat"><b>${x[1]}</b><span>${x[0]}</span></div>`).join('')}</div>
+<div class="card"><h3>10 skor kuis terakhir</h3>${last.length?`<div class="chart">${last.map(x=>`<div style="height:${Math.max(x.s,3)}%" title="${esc(x.n)}"><i>${x.s}</i></div>`).join('')}</div>`:'<p class="mut">Belum ada hasil kuis.</p>'}</div>
+<div class="card"><h3>Penilaian praktik</h3><p>${S.praktik.length?`${S.praktik.length} siswa dinilai, rata-rata nilai ${Math.round(S.praktik.reduce((a,x)=>a+x.nv,0)/S.praktik.length)}.`:'Belum ada penilaian praktik.'}</p></div>`};
+A.materi=()=>S.materi.map((m,i)=>`<div class="card" data-id="${m.id}"><label>Judul tahap ${i+1}</label><input class="mt" value="${esc(m.t)}"><label>Isi (satu poin per baris)</label><textarea class="mb">${esc(m.b)}</textarea><label>Gambar contoh (opsional; kosong = ilustrasi bawaan)</label><input class="mi" type="file" accept="image/*">${m.img?`<div class="row" style="margin-top:8px"><img src="${m.img}" alt="" style="height:60px;border-radius:8px"><button class="btn sm s" data-a="mimg">Hapus gambar</button></div>`:""}<div class="row" style="margin-top:10px"><button class="btn sm" data-a="msave">Simpan</button><button class="btn sm s" data-a="mup">Naik</button><button class="btn sm d" data-a="mdel">Hapus</button></div></div>`).join('')+`<button class="btn" data-a="madd">Tambah materi</button>`;
+A.video=()=>`<div class="card"><h3>Unggah video</h3><label for="vt">Judul</label><input id="vt"><label for="vd">Deskripsi atau transkrip singkat</label><textarea id="vd"></textarea><label for="vf">File video</label><input id="vf" type="file" accept="video/*"><p class="mut">Video disimpan di browser perangkat ini. Untuk dipakai siswa di perangkat lain, website perlu dihosting dengan penyimpanan server.</p><button class="btn" data-a="vup">Unggah</button></div>`+S.videos.map(v=>`<div class="card row"><div style="flex:1;min-width:180px"><b>${esc(v.t)}</b><div class="mut">${esc(v.d)}</div></div><button class="btn sm d" data-a="vdel" data-id="${v.id}">Hapus</button></div>`).join('');
+A.kode=()=>`<div class="card"><h3>Buat kode kuis</h3><div class="row"><input id="kn" type="number" min="1" max="50" value="5" style="width:90px" aria-label="Jumlah kode"><button class="btn" data-a="kgen">Buat kode</button></div><p class="mut">Bagikan satu kode per siswa. Kode hangus setelah dipakai.</p></div><div class="card tw"><table><tr><th>Kode</th><th>Status</th><th>Dipakai oleh</th><th></th></tr>${S.codes.map(c=>`<tr><td><b>${esc(c.c)}</b></td><td><span class="tag ${c.u?'no':'ok'}">${c.u?'Terpakai':'Aktif'}</span></td><td>${esc(c.by||'-')}</td><td><button class="btn sm s" data-a="kdel" data-id="${esc(c.c)}">Hapus</button></td></tr>`).join('')||'<tr><td colspan="4" class="mut">Belum ada kode.</td></tr>'}</table></div>`;
+A.soal=()=>`<div class="card"><h3>Tambah soal</h3><label for="sq">Pertanyaan</label><textarea id="sq" style="min-height:70px"></textarea><label for="sk">Jenis</label><select id="sk"><option value="pg">Pilihan ganda (4 opsi)</option><option value="bs">Benar / Salah</option></select><div id="pgf"><label>Opsi A, B, C, D (isi semua)</label>${[0,1,2,3].map(i=>`<input class="so" placeholder="Opsi ${'ABCD'[i]}" style="margin-bottom:6px">`).join('')}</div><label for="sa">Jawaban benar</label><select id="sa"></select><div style="margin-top:12px"><button class="btn" data-a="sadd">Tambah soal</button></div></div><div class="card tw"><table><tr><th>#</th><th>Soal</th><th>Jenis</th><th></th></tr>${S.quiz.map((q,i)=>`<tr><td>${i+1}</td><td>${esc(q.q)}</td><td>${q.k==='pg'?'PG':'B/S'}</td><td><button class="btn sm d" data-a="sdel" data-id="${q.id}">Hapus</button></td></tr>`).join('')}</table></div>`;
+A.hasil=()=>`<div class="row" style="margin-bottom:12px"><button class="btn sm" data-a="hexp">Ekspor CSV</button><button class="btn sm d" data-a="hclr">Kosongkan hasil</button></div><div class="card tw"><table><tr><th>Nama</th><th>Kelas</th><th>Benar</th><th>Skor</th><th>Waktu</th></tr>${[...S.results].reverse().map(r=>`<tr><td>${esc(r.n)}</td><td>${esc(r.k)}</td><td>${r.b}/${r.t}</td><td><b>${r.s}</b></td><td>${fmt(r.ts)}</td></tr>`).join('')||'<tr><td colspan="5" class="mut">Belum ada hasil.</td></tr>'}</table></div>`;
+const ASP=['Persiapan dan keseimbangan','Kontrol bola dan koordinasi tangan','Arah pandangan dan sasaran','Pelepasan bola','Follow-through dan keseimbangan akhir'];
+A.praktik=()=>`<div class="card"><h3>Input nilai praktik</h3><p class="mut">Skor 1–4 per aspek. Nilai = (total ÷ 20) × 100. Bola masuk dicatat terpisah.</p><label for="pn">Nama siswa</label><input id="pn">${ASP.map((a,i)=>`<label for="pa${i}">${a}</label><select class="pa" id="pa${i}">${[4,3,2,1].map(n=>`<option>${n}</option>`).join('')}</select>`).join('')}<label for="pb">Bola masuk (contoh: 6/10)</label><input id="pb"><label for="po">Catatan observasi</label><textarea id="po" style="min-height:70px"></textarea><div style="margin-top:12px"><button class="btn" data-a="padd">Simpan nilai</button></div></div><div class="row" style="margin-bottom:12px"><button class="btn sm" data-a="pexp">Ekspor CSV</button></div><div class="card tw"><table><tr><th>Nama</th><th>Skor</th><th>Nilai</th><th>Bola masuk</th><th>Catatan</th><th></th></tr>${S.praktik.map(p=>`<tr><td>${esc(p.n)}</td><td>${p.a.join(' / ')}</td><td><b>${p.nv}</b></td><td>${esc(p.b||'-')}</td><td>${esc(p.o)}</td><td><button class="btn sm d" data-a="pdel" data-id="${p.id}">Hapus</button></td></tr>`).join('')||'<tr><td colspan="6" class="mut">Belum ada penilaian.</td></tr>'}</table></div>`;
+A.refl=()=>`<div class="row" style="margin-bottom:12px"><button class="btn sm" data-a="rexp">Ekspor CSV</button></div>`+(S.refl.length?[...S.refl].reverse().map(r=>`<div class="card"><b>${esc(r.n)}</b> <span class="mut">${esc(r.k)} · ${fmt(r.ts)}</span><p><b>Kesan:</b> ${esc(r.ke)}</p><p><b>Pesan:</b> ${esc(r.p)}</p><p><b>Target:</b> ${esc(r.t)}</p><button class="btn sm d" data-a="rdel" data-id="${r.id}">Hapus</button></div>`).join(''):'<div class="card">Belum ada refleksi masuk.</div>');
+A.set=()=>`<div class="card"><h3>Kode login administrator</h3><label for="nc">Kode baru</label><input id="nc" type="password" autocomplete="off"><div style="margin-top:12px"><button class="btn" data-a="cset">Ganti kode</button></div></div><div class="card"><h3>Reset semua data</h3><p class="mut">Menghapus materi buatan, soal, kode, hasil, refleksi, dan video di perangkat ini, lalu mengembalikan isi awal.</p><button class="btn d" data-a="reset">Reset data</button></div>`;
+P.admin=()=>{if(!isAdm)return `<h2>Administrator</h2><div class="card"><label for="ac">Password administrator</label><input id="ac" type="password" autocomplete="off"><p id="ae" class="fb no"></p><button class="btn" id="al">Masuk</button><p class="mut">Password awal: ADMIN123. Segera ganti di menu Pengaturan.</p></div>`;
+return `<div class="row" style="justify-content:space-between"><h2>Panel administrator</h2><button class="btn sm s" id="lo">Keluar</button></div><div class="tabs">${Object.keys(AT).map(k=>`<button data-t="${k}" class="${k===tab?'on':''}">${AT[k]}</button>`).join('')}</div><div id="at">${A[tab]()}</div>`};
+
+/* ---------- landing + admin upgrades ---------- */
+const oldB=P.beranda;
+const prog=()=>{try{return JSON.parse(localStorage.getItem('sur-prog'))||{}}catch(e){return{}}};
+function mark(k){try{const p=prog();p[k]=1;localStorage.setItem('sur-prog',JSON.stringify(p))}catch(e){}}
+['materi','video'].forEach(h=>{const f=P[h];P[h]=()=>{mark(h[0]);return f()}});
+P.beranda=()=>{const p=prog(),pc=['m','v','k','r'].filter(x=>p[x]).length*25;
+return `<section class="hero2"><div><div class="kick">BELAJAR. LATIH. TEMBAK.</div><h1>BELAJAR SHOOTING<br><em>SEPERTI PRO.</em></h1><p>Pahami teknik shooting jarak dekat langkah demi langkah, tonton contoh gerakan, uji dirimu lewat kuis, lalu refleksikan latihanmu.</p><div class="row"><a class="btn" href="#materi">Mulai belajar</a><a class="btn s" style="color:#fff;border-color:#ffffff55" href="#video">Lihat video</a></div><div class="sb"><div><b>${S.materi.length}</b><span>Tahap materi</span></div><div><b>${S.videos.length}</b><span>Video</span></div><div><b>${S.quiz.length}</b><span>Soal kuis</span></div><div><b>VII</b><span>Kelas SMP</span></div></div></div>
+<svg viewBox="0 0 240 240" role="img" aria-label="Bola basket menuju ring"><rect x="110" y="20" width="110" height="80" rx="6" fill="none" stroke="#fff" stroke-width="4"/><rect x="150" y="56" width="40" height="30" fill="none" stroke="#F97316" stroke-width="3"/><ellipse cx="170" cy="98" rx="34" ry="8" fill="none" stroke="#F97316" stroke-width="5"/><path d="M137 100l12 48M153 105l8 46M170 106v46M187 105l-8 46M203 100l-12 48M143 124h54" stroke="#ffffffaa" stroke-width="2" fill="none"/><path d="M20 220Q50 40 150 70" stroke="#ffffff55" stroke-width="3" stroke-dasharray="6 8" fill="none"/><circle cx="62" cy="186" r="26" fill="#F97316"/><path d="M36 186h52M62 160v52M44 168q18 18 0 36M80 168q-18 18 0 36" stroke="#0D182A" stroke-width="3" fill="none"/></svg></section>
+<div class="sec"><h2>Materi pembelajaran</h2><a href="#materi">LIHAT SEMUA</a></div><div class="grid">${S.materi.map((m,i)=>`<a class="mc" href="#materi"><div class="ic">${i+1}</div><b>${esc(m.t)}</b><span>${esc(m.b.split('\n')[0])}</span></a>`).join('')}</div>
+<div class="two"><div class="card"><div class="sec" style="margin-top:0"><h3>Video tutorial</h3><a href="#video">LIHAT SEMUA</a></div><div class="vl">${S.videos.length?S.videos.slice(0,5).map(v=>`<a href="#video"><i>▶</i>${esc(v.t)}</a>`).join(''):'<p class="mut">Belum ada video. Guru dapat mengunggahnya lewat panel Administrator.</p>'}</div></div><div class="card"><h3>Progres belajar</h3><div class="ring" style="--p:${pc}" role="img" aria-label="Progres ${pc} persen"><div>${pc}%</div></div>${[['m','Membaca materi'],['v','Menonton video'],['k','Menyelesaikan kuis'],['r','Menulis refleksi']].map(x=>`<div class="pl"><span>${x[1]}</span><b>${p[x[0]]?'Selesai':'Belum'}</b></div>`).join('')}</div></div>`+oldB().split('</section>')[1]};
+P.beranda=()=>`<section class="hero3"><svg class="bg" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="3"><circle cx="640" cy="300" r="250"/><circle cx="640" cy="300" r="90"/><path d="M-40 120Q300 40 520 200"/><path d="M1040 520Q820 420 760 560"/></g></svg><div class="fl" aria-hidden="true"></div><div class="bb" aria-hidden="true"><svg viewBox="0 0 220 220"><defs><clipPath id="bc"><circle cx="110" cy="110" r="100"/></clipPath><radialGradient id="b1" cx="36%" cy="30%" r="85%"><stop offset="0" stop-color="#FFA24D"/><stop offset=".5" stop-color="#E8620C"/><stop offset="1" stop-color="#9A3412"/></radialGradient><radialGradient id="b2" cx="40%" cy="34%" r="75%"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#1c0700" stop-opacity=".75"/></radialGradient><radialGradient id="b3" cx="32%" cy="24%" r="30%"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><filter id="bt" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2"/><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 -.25"/></filter></defs><g clip-path="url(#bc)"><g class="bsm"><circle cx="110" cy="110" r="100" fill="url(#b1)"/><g stroke="#2a0c02" stroke-width="5" fill="none" stroke-linecap="round"><path d="M10 110h200M110 10v200"/><path d="M36 36q55 74 0 148M184 36q-55 74 0 148"/></g></g><rect width="220" height="220" filter="url(#bt)" opacity=".28"/><circle cx="110" cy="110" r="100" fill="url(#b2)"/><circle cx="110" cy="110" r="100" fill="url(#b3)"/></g></svg><i></i></div><div class="in nums">${['<b>'+S.materi.length+' tahap materi</b>','<b>Video demonstrasi gerak</b>','<b>Kuis dengan kode dari guru</b>','<b>Untuk siswa kelas VII</b>'].map((t,i)=>`<div>/0${i+1}//${t}</div>`).join('')}</div><div class="in"><h1><span class="h3a">Naikkan level shooting-mu</span><span class="h3b">di Under Ring</span></h1><div class="hbar"><p style="max-width:42ch;margin:0;color:#FFE9D2">Pelajari shooting jarak dekat langkah demi langkah: materi, video contoh, kuis, dan refleksi.</p><div class="row"><a class="bw" href="#materi">Mulai belajar →</a><a class="bg2" href="#video">Lihat video</a></div></div></div></section>`+stats()+gal()+oldB().split('</section>')[1]+cta();
+
+/* ---------- beranda ala Dribbble: statistik, galeri shot, filter, favorit ---------- */
+let galF='all',galQ='';
+const fav=()=>{try{return JSON.parse(localStorage.getItem('sur-fav'))||{}}catch(e){return{}}};
+const stats=()=>`<div class="stt">${[[S.materi.length,'Tahap materi'],[S.videos.length,'Video contoh'],[S.quiz.length,'Soal kuis']].map(x=>`<div><b data-n="${x[0]}">0</b><span>${x[1]}</span></div>`).join('')}</div>`;
+const gcards=()=>{const d=dn(),f=fav(),q=galQ.toLowerCase();
+const L=S.materi.map((m,i)=>[m,i]).filter(([m])=>(galF==='all'||(galF==='ok'&&d[m.id])||(galF==='no'&&!d[m.id])||(galF==='fav'&&f[m.id]))&&m.t.toLowerCase().includes(q));
+return L.length?L.map(([m,i])=>`<article class="gc"><a class="gp" href="#materi" data-s="${i}" aria-label="Buka tahap ${i+1}: ${esc(m.t)}">${pic(m,'g'+i)}<span class="ov">Buka tahap →</span></a><div class="gm2"><span class="av">${i+1}</span><a href="#materi" data-s="${i}"><b>${esc(m.t)}</b></a><button class="fv${f[m.id]?' on':''}" data-f="${m.id}" aria-pressed="${!!f[m.id]}" aria-label="Simpan ${esc(m.t)}">♥</button></div><div class="mt2">${d[m.id]?'✓ Sudah paham':'Belum dipelajari'}</div></article>`).join(''):'<p class="mut">Tidak ada tahap yang cocok.</p>'};
+const gal=()=>`<div class="sec2"><h2>Galeri gerakan</h2><span class="mut">Simpan tahap favoritmu dengan ♥</span></div><div class="tbar"><div class="chips" role="group" aria-label="Filter tahap">${[['all','Semua'],['no','Belum dipelajari'],['ok','Sudah paham'],['fav','Favorit']].map(x=>`<button class="chip${galF===x[0]?' on':''}" data-c="${x[0]}">${x[1]}</button>`).join('')}</div><input id="gq" type="search" placeholder="Cari tahap…" value="${esc(galQ)}" aria-label="Cari tahap"></div><div class="gal" id="gg">${gcards()}</div>`;
+const cta=()=>`<section class="cta"><h2>Siap tembak dari bawah ring?</h2><p>Mulai dari tahap 1, tonton video contoh, lalu uji dirimu lewat kuis.</p><div class="row" style="justify-content:center"><a class="bw" href="#materi">Mulai tahap 1 →</a><a class="bg2" href="#kuis">Kerjakan kuis</a></div></section>`;
+function bh(){const gg=$('#gg');
+if(gg){const dr=()=>{gg.innerHTML=gcards()};
+$$('.chip').forEach(b=>b.onclick=()=>{galF=b.dataset.c;$$('.chip').forEach(x=>x.classList.toggle('on',x===b));dr()});
+$('#gq').oninput=e=>{galQ=e.target.value.trim();dr()};
+gg.onclick=e=>{const b=e.target.closest('.fv');if(!b)return;const f=fav(),id=b.dataset.f;f[id]=!f[id];try{localStorage.setItem('sur-fav',JSON.stringify(f))}catch(x){}b.classList.toggle('on',!!f[id]);b.setAttribute('aria-pressed',!!f[id]);if(galF==='fav')dr()}}
+if(!('IntersectionObserver'in window))return;
+$$('.stt,.gc,.cta,.sec2,.tbar,#app .card').forEach(e=>e.classList.add('rv'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in2');io.unobserve(t);if(t.dataset.n){const n=+t.dataset.n,t0=performance.now(),f=now=>{const p=Math.min(1,(now-t0)/900);t.textContent=Math.round(n*p);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}}),{threshold:.15});
+$$('.rv,[data-n]').forEach(e=>io.observe(e))}
+let lastCode='';
+const expiry=()=>{const h=+(($('#kx')||{}).value||0);return h?Date.now()+h*36e5:0};
+const genCode=lb=>{const ch='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let c;do{c='SUR-'+Array.from(crypto.getRandomValues(new Uint32Array(5)),x=>ch[x%32]).join('')}while(S.codes.some(x=>x.c===c));S.codes.push({c,u:0,exp:expiry(),lb:lb||''});return c};
+const stat=c=>c.u?'Terpakai':(c.exp&&Date.now()>c.exp?'Kedaluwarsa':'Aktif');
+const cp=async t=>{try{await navigator.clipboard.writeText(t);toast('Tersalin ke clipboard')}catch(e){toast('Salin manual: '+t)}};
+A.kode=()=>`<div class="card"><h3>Generate kode kuis otomatis</h3><div class="row"><div style="flex:1;min-width:170px"><label for="kb">Label (opsional)</label><input id="kb" placeholder="mis. VII A - Budi"></div><div><label for="kx">Masa berlaku</label><select id="kx"><option value="0">Tanpa batas</option><option value="1">1 jam</option><option value="24">24 jam</option><option value="168">7 hari</option></select></div></div><div class="row" style="margin-top:12px"><button class="btn" data-a="kauto">Generate 1 kode</button></div>${lastCode?`<div style="margin-top:14px"><div class="mut">Kode terbaru</div><div class="code">${esc(lastCode)}</div><button class="btn sm s" data-a="kcopy" data-id="${esc(lastCode)}">Salin kode</button></div>`:''}<hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><div class="row"><input id="kn" type="number" min="1" max="50" value="5" style="width:90px" aria-label="Jumlah kode"><button class="btn s" data-a="kgen">Generate banyak kode</button><button class="btn s" data-a="kall">Salin semua kode aktif</button></div><p class="mut">Satu kode berlaku untuk satu kali pengerjaan kuis. Bagikan ke siswa.</p></div><div class="card tw"><table><tr><th>Kode</th><th>Label</th><th>Status</th><th>Berlaku</th><th>Dipakai oleh</th><th></th></tr>${[...S.codes].reverse().map(c=>`<tr><td><b>${esc(c.c)}</b></td><td>${esc(c.lb||'-')}</td><td><span class="tag ${stat(c)==='Aktif'?'ok':'no'}">${stat(c)}</span></td><td>${c.exp?fmt(c.exp):'Tanpa batas'}</td><td>${esc(c.by||'-')}</td><td class="row"><button class="btn sm s" data-a="kcopy" data-id="${esc(c.c)}">Salin</button><button class="btn sm s" data-a="kdel" data-id="${esc(c.c)}">Hapus</button></td></tr>`).join('')||'<tr><td colspan="6" class="mut">Belum ada kode. Klik Generate 1 kode.</td></tr>'}</table></div>`;
+A.set=()=>`<div class="card"><h3>Ubah password administrator</h3><label for="po0">Password lama</label><input class="pw" id="po0" type="password" autocomplete="current-password"><label for="pn1">Password baru (minimal 6 karakter)</label><input class="pw" id="pn1" type="password" autocomplete="new-password"><label for="pn2">Ulangi password baru</label><input class="pw" id="pn2" type="password" autocomplete="new-password"><label style="font-weight:400;display:flex;gap:8px;align-items:center"><input id="sp" type="checkbox" style="width:auto">Tampilkan password</label><div style="margin-top:12px"><button class="btn" data-a="cset">Simpan password</button></div></div><div class="card"><h3>Reset semua data</h3><p class="mut">Menghapus materi buatan, soal, kode, hasil, refleksi, dan video di perangkat ini, lalu mengembalikan isi awal.</p><button class="btn d" data-a="reset">Reset data</button></div>`;
+/* ---------- render ---------- */
+const route=()=>{let h=(location.hash.slice(1)||'beranda');if(!P[h])h='beranda';
+$('#nav').innerHTML=[['beranda','Beranda'],['materi','Materi'],['video','Video'],['kuis','Kuis'],['refleksi','Refleksi']].map(x=>`<a href="#${x[0]}" class="${h===x[0]?'on':''}">${x[1]}</a>`).join('')+`<a href="#admin" class="adm">Administrator</a>`;
+$('#app').innerHTML=P[h]();bind(h);if(h==='materi')bm();if(h==='beranda')bh();window.scrollTo(0,0)};
+const reA=()=>{const e=$('#at');if(e){e.innerHTML=A[tab]();bindA()}};
+addEventListener('hashchange',route);
+
+function bind(h){
+if(h==='kuis'){const g=$('#go');if(g)g.onclick=()=>{const n=$('#nm').value.trim(),k=$('#kl').value.trim(),c=$('#cd').value.trim().toUpperCase();
+if(!n||!k||!c)return $('#er').textContent='Isi nama, kelas, dan kode.';
+const cd=S.codes.find(x=>x.c===c);if(!cd)return $('#er').textContent='Kode tidak ditemukan. Minta kode ke guru.';
+if(cd.u)return $('#er').textContent='Kode ini sudah dipakai. Minta kode baru ke guru.';
+if(cd.exp&&Date.now()>cd.exp)return $('#er').textContent='Kode sudah kedaluwarsa. Minta kode baru ke guru.';
+if(!S.quiz.length)return $('#er').textContent='Belum ada soal. Hubungi guru.';
+qSession={n,k,c};route()};
+const f=$('#fin');if(f)f.onclick=()=>{const un=S.quiz.filter(q=>!$(`input[name="${q.id}"]:checked`));
+if(un.length&&!confirm('Masih ada '+un.length+' soal belum dijawab. Kirim sekarang?'))return;
+let b=0;S.quiz.forEach(q=>{const el=$(`input[name="${q.id}"]:checked`),ok=el&&+el.value===q.a;if(ok)b++;
+const fb=$('#f'+q.id),ans=q.k==='pg'?q.o[q.a]:['Benar','Salah'][q.a];fb.className='fb '+(ok?'ok':'no');fb.textContent=ok?'Benar':'Belum tepat. Jawaban: '+ans});
+const t=S.quiz.length,s=Math.round(b/t*100),cd=S.codes.find(x=>x.c===qSession.c);
+if(cd){cd.u=1;cd.by=qSession.n}S.results.push({n:qSession.n,k:qSession.k,b,t,s,ts:Date.now()});save();
+f.remove();$('#qs').insertAdjacentHTML('afterbegin',`<div class="stat" style="margin-bottom:12px"><b>${s}</b><span>${b} dari ${t} soal benar. Periksa umpan balik di tiap soal, lalu lanjut ke refleksi.</span></div>`);
+qSession.done=1;mark('k');qSession.html='<h2>Hasil kuis</h2><div class="card">'+`Skor ${s} (${b}/${t}).</div><a class="btn" href="#refleksi">Tulis refleksi</a>`;window.scrollTo(0,0)}}
+if(h==='refleksi'){$('#rs').onclick=()=>{const v=i=>$('#'+i).value.trim(),n=v('rn'),k=v('rk'),ke=v('rke'),p=v('rp'),t=v('rt');
+if(!n||!k||!ke)return $('#re').textContent='Isi nama, kelas, dan kesan belajar.';
+S.refl.push({id:uid(),n,k,ke,p,t,ts:Date.now()});save();mark('r');$('#app').innerHTML='<h2>Terima kasih</h2><div class="card">Refleksimu sudah terkirim. Pertahankan latihanmu.</div><a class="btn" href="#beranda">Ke beranda</a>'}}
+if(h==='admin'){if(!isAdm){const go=()=>{if($('#ac').value===S.adm){isAdm=true;try{sessionStorage.setItem('sur-adm','1')}catch(e){}route()}else $('#ae').textContent='Kode salah. Coba lagi.'};$('#al').onclick=go;$('#ac').onkeydown=e=>{if(e.key==='Enter')go()}}
+else{$('#lo').onclick=()=>{isAdm=false;try{sessionStorage.removeItem('sur-adm')}catch(e){}route()};
+$$('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;route()});bindA()}}}
+
+function bindA(){const sp=$('#sp');if(sp)sp.onchange=()=>$$('.pw').forEach(i=>i.type=sp.checked?'text':'password');
+const sk=$('#sk');if(sk){const upd=()=>{$('#pgf').style.display=sk.value==='pg'?'':'none';$('#sa').innerHTML=sk.value==='pg'?'<option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option>':'<option value="0">Benar</option><option value="1">Salah</option>'};sk.onchange=upd;upd()}
+$$('#at [data-a]').forEach(b=>b.onclick=async()=>{const a=b.dataset.a,id=b.dataset.id,card=b.closest('.card');
+if(a==='kauto'){lastCode=genCode($('#kb').value.trim());save();reA();cp(lastCode)}
+else if(a==='kgen'){const n=Math.min(50,Math.max(1,+$('#kn').value||1));for(let i=0;i<n;i++)genCode('');save();reA();toast(n+' kode dibuat')}
+else if(a==='kcopy')cp(id)
+else if(a==='kall'){const l=S.codes.filter(c=>stat(c)==='Aktif').map(c=>c.c);l.length?cp(l.join('\n')):toast('Belum ada kode aktif')}
+else if(a==='msave'){const m=S.materi.find(x=>x.id===card.dataset.id);m.t=$('.mt',card).value.trim()||m.t;m.b=$('.mb',card).value;const f=$('.mi',card).files[0];if(f)try{m.img=await rs(f)}catch(e){return toast('Gambar tidak bisa dibaca')}save();reA();toast('Materi disimpan')}
+else if(a==='mimg'){S.materi.find(x=>x.id===card.dataset.id).img='';save();reA()}
+else if(a==='mup'){const i=S.materi.findIndex(x=>x.id===card.dataset.id);if(i>0){[S.materi[i-1],S.materi[i]]=[S.materi[i],S.materi[i-1]];save();reA()}}
+else if(a==='mdel'){if(confirm('Hapus materi ini?')){S.materi=S.materi.filter(x=>x.id!==card.dataset.id);save();reA()}}
+else if(a==='madd'){S.materi.push({id:uid(),t:'Materi baru',b:'Isi materi di sini.'});save();reA()}
+else if(a==='vup'){const f=$('#vf').files[0],t=$('#vt').value.trim();if(!f||!t)return toast('Isi judul dan pilih file video');
+b.disabled=true;b.textContent='Mengunggah…';try{const vid=uid();await vput(vid,f);S.videos.push({id:vid,t,d:$('#vd').value.trim()});save();toast('Video diunggah')}catch(e){toast('Gagal menyimpan video. Ukuran file mungkin terlalu besar.')}reA()}
+else if(a==='vdel'){if(confirm('Hapus video ini?')){await vdel(id);S.videos=S.videos.filter(x=>x.id!==id);save();reA()}}
+else if(a==='kgen'){const n=Math.min(50,Math.max(1,+$('#kn').value||1)),ch='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+for(let i=0;i<n;i++){let c;do{c='SUR-'+Array.from({length:5},()=>ch[Math.random()*ch.length|0]).join('')}while(S.codes.some(x=>x.c===c));S.codes.push({c,u:0})}save();reA();toast(n+' kode dibuat')}
+else if(a==='kdel'){S.codes=S.codes.filter(x=>x.c!==id);save();reA()}
+else if(a==='sadd'){const q=$('#sq').value.trim(),k=$('#sk').value,an=+$('#sa').value;let o=[];
+if(!q)return toast('Tulis pertanyaan');if(k==='pg'){o=$$('.so').map(x=>x.value.trim());if(o.some(x=>!x))return toast('Isi keempat opsi')}
+S.quiz.push({id:uid(),k,q,o,a:an});save();reA();toast('Soal ditambahkan')}
+else if(a==='sdel'){S.quiz=S.quiz.filter(x=>x.id!==id);save();reA()}
+else if(a==='hexp')csv('hasil-kuis.csv',[['Nama','Kelas','Benar','Total','Skor','Waktu']].concat(S.results.map(r=>[r.n,r.k,r.b,r.t,r.s,fmt(r.ts)])));
+else if(a==='hclr'){if(confirm('Kosongkan semua hasil kuis?')){S.results=[];save();reA()}}
+else if(a==='padd'){const n=$('#pn').value.trim();if(!n)return toast('Isi nama siswa');const sc=$$('.pa').map(x=>+x.value),nv=Math.round(sc.reduce((x,y)=>x+y,0)/20*100);
+S.praktik.push({id:uid(),n,a:sc,nv,b:$('#pb').value.trim(),o:$('#po').value.trim(),ts:Date.now()});save();reA();toast('Nilai '+nv+' disimpan')}
+else if(a==='pdel'){S.praktik=S.praktik.filter(x=>x.id!==id);save();reA()}
+else if(a==='pexp')csv('penilaian-praktik.csv',[['Nama'].concat(ASP,['Nilai','Bola masuk','Catatan'])].concat(S.praktik.map(p=>[p.n].concat(p.a,[p.nv,p.b,p.o]))));
+else if(a==='rexp')csv('refleksi.csv',[['Nama','Kelas','Kesan','Pesan','Target','Waktu']].concat(S.refl.map(r=>[r.n,r.k,r.ke,r.p,r.t,fmt(r.ts)])));
+else if(a==='rdel'){S.refl=S.refl.filter(x=>x.id!==id);save();reA()}
+else if(a==='cset'){const o=$('#po0').value,v=$('#pn1').value,w=$('#pn2').value;if(o!==S.adm)return toast('Password lama salah');if(v.length<6)return toast('Password baru minimal 6 karakter');if(v!==w)return toast('Konfirmasi password tidak cocok');if(v===o)return toast('Password baru harus berbeda dari yang lama');S.adm=v;save();reA();toast('Password berhasil diganti')}
+else if(a==='reset'){if(confirm('Reset semua data di perangkat ini?')){for(const v of S.videos)await vdel(v.id);S=seed();save();route();toast('Data direset')}}})}
+route();
+</script>
+</body>
+</html>
